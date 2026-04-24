@@ -1,12 +1,14 @@
 import ChatSidebar from "@/components/molecule/Sidebar/Chat";
 import Conversation from "../Conversation";
 import { ExtendedModuleData } from "@/actions/module.actions";
+import { getUserId } from "@/actions/user.actions";
 
 interface ChatProps {
   data: ExtendedModuleData;
 }
 
-const Chat = ({ data }: ChatProps) => {
+const Chat = async ({ data }: ChatProps) => {
+  const userId = await getUserId();
 
   return (
     <div className="grid grid-cols-4 bg-white w-full border border-solid border-border shadow-lg rounded-lg h-full overflow-hidden">
@@ -19,6 +21,7 @@ const Chat = ({ data }: ChatProps) => {
           // TODO: get agentId from module
           agentId={"68bb428e-a72b-0597-8645-9ae25612f932"}
           moduleId={data?.id || ""}
+          userId={userId || ""}
         />
       </div>
     </div>
